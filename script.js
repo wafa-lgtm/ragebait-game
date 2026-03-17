@@ -38,6 +38,7 @@ const dinoContainer = document.getElementById('dino-container');
 const updatingScreen = document.getElementById('updating-screen');
 const levelPopup = document.getElementById('level-popup');
 const levelPopupText = document.getElementById('level-popup-text');
+const skipBtn = document.getElementById('skip-btn');
 
 // -------------------------
 // Core Functions
@@ -150,39 +151,50 @@ if(mainBtn) {
   });
 
   mainBtn.addEventListener('click', () => {
-    if (!isPlaying) return;
-    isPlaying = false;
-    clearInterval(chaosInterval);
-    clearTimeout(eventInterval);
-
-    if (currentLevel < maxLevels) {
-      // Show intermediate level popup
-      logMessage(`> system: Level ${currentLevel} breached.`, 'text-pink-400');
-      levelPopup.classList.remove('hidden');
-      
-      const messages = [
-        "Prepare for increased hostility...",
-        "The website is adapting...",
-        "Security measures intensifying...",
-        "Maximum defense protocols engaged..."
-      ];
-      levelPopupText.textContent = messages[currentLevel - 1];
-
-      setTimeout(() => {
-        levelPopup.classList.add('hidden');
-        startNextLevel();
-      }, 3000);
-    } else {
-      // Final Victory
-      gameScreen.classList.add('hidden');
-      victoryScreen.classList.remove('hidden');
-      
-      logMessage('> sabotage: Module disabled');
-      logMessage('> system: Human persistence detected. Terminating.');
-
-      createConfetti();
-    }
+    winLevel();
   });
+}
+
+if(skipBtn) {
+  skipBtn.addEventListener('click', () => {
+    logMessage('> system: Unknown terminal override. Skipping protocol...', 'text-pink-400');
+    winLevel();
+  });
+}
+
+function winLevel() {
+  if (!isPlaying) return;
+  isPlaying = false;
+  clearInterval(chaosInterval);
+  clearTimeout(eventInterval);
+
+  if (currentLevel < maxLevels) {
+    // Show intermediate level popup
+    logMessage(`> system: Level ${currentLevel} breached.`, 'text-pink-400');
+    levelPopup.classList.remove('hidden');
+    
+    const messages = [
+      "Prepare for increased hostility...",
+      "The website is adapting...",
+      "Security measures intensifying...",
+      "Maximum defense protocols engaged..."
+    ];
+    levelPopupText.textContent = messages[currentLevel - 1];
+
+    setTimeout(() => {
+      levelPopup.classList.add('hidden');
+      startNextLevel();
+    }, 3000);
+  } else {
+    // Final Victory
+    gameScreen.classList.add('hidden');
+    victoryScreen.classList.remove('hidden');
+    
+    logMessage('> sabotage: Module disabled');
+    logMessage('> system: Human persistence detected. Terminating.');
+
+    createConfetti();
+  }
 }
 
 // -------------------------
