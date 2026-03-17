@@ -1,29 +1,633 @@
-/* Custom Animations */
-.animate-shake { animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both; }
-.animate-glitch { animation: glitch 0.3s ease-in-out; }
-.cursor-slow { cursor: wait !important; }
-.cursor-slow * { cursor: wait !important; }
-.animate-confetti { animation: confetti-fall linear forwards; }
-.animate-dino-run { animation: dino-run 4s linear forwards; }
+/* ============================================================
+   VS Code Sabotage Edition - Styles
+   ============================================================ */
 
+/* ---- Reset & Base ---- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Consolas', 'Courier New', monospace;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================
+   DIFFICULTY SELECT SCREEN
+   ============================================================ */
+#difficulty-screen {
+  position: fixed;
+  inset: 0;
+  background: #0d1117;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.difficulty-box {
+  text-align: center;
+  max-width: 480px;
+  padding: 40px;
+}
+
+.difficulty-box h1 {
+  font-size: 28px;
+  color: #569cd6;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.difficulty-box .subtitle {
+  color: #808080;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.rules {
+  text-align: left;
+  margin-bottom: 32px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 16px 20px;
+}
+
+.rule {
+  color: #8b949e;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.rule::before {
+  content: "\25B8 ";
+  color: #569cd6;
+}
+
+.difficulty-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.difficulty-buttons button {
+  padding: 12px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+#btn-medium {
+  background: #0e639c;
+  color: #fff;
+}
+#btn-medium:hover {
+  background: #1177bb;
+}
+
+#btn-hard {
+  background: #c53030;
+  color: #fff;
+}
+#btn-hard:hover {
+  background: #e53e3e;
+}
+
+/* ============================================================
+   MAIN VS CODE UI
+   ============================================================ */
+#vscode-ui {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ---- Chaos Bar ---- */
+#chaos-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px;
+  background: #007acc;
+  height: 28px;
+  font-size: 12px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.chaos-label {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+#chaos-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#chaos-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4ec9b0, #dcdcaa, #ce9178, #f44747);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* ---- Top Bar (Tabs) ---- */
+#top-bar {
+  display: flex;
+  background: #252526;
+  height: 36px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.tab {
+  padding: 0 20px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #969696;
+  cursor: pointer;
+  border-right: 1px solid #1e1e1e;
+  background: #2d2d2d;
+  transition: background 0.2s, color 0.2s;
+  user-select: none;
+}
+
+.tab:hover {
+  color: #d4d4d4;
+}
+
+.tab.active {
+  background: #1e1e1e;
+  color: #fff;
+  border-bottom: 2px solid #007acc;
+}
+
+/* ---- Main Area ---- */
+#main-area {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---- Sidebar ---- */
+#sidebar {
+  width: 220px;
+  background: #252526;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 1px solid #1e1e1e;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 10px 16px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #bbbbbb;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.task-header {
+  margin-top: 16px;
+  border-top: 1px solid #3c3c3c;
+  padding-top: 14px;
+}
+
+/* ---- File list ---- */
+#file-list {
+  padding: 0 4px;
+}
+
+.file-item {
+  padding: 5px 12px;
+  font-size: 13px;
+  color: #cccccc;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+}
+
+.file-item:hover {
+  background: #2a2d2e;
+}
+
+.file-item.selected {
+  background: #37373d;
+  color: #fff;
+}
+
+.file-icon {
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* ---- Task list ---- */
+#task-list {
+  padding: 0 4px;
+}
+
+.task-item {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #969696;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s, color 0.2s;
+  user-select: none;
+}
+
+.task-item:hover {
+  background: #2a2d2e;
+}
+
+.task-item.active {
+  color: #dcdcaa;
+  font-weight: 600;
+}
+
+.task-item.done {
+  color: #4ec9b0;
+  text-decoration: line-through;
+}
+
+.task-check {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid #555;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.task-item.done .task-check {
+  border-color: #4ec9b0;
+  background: #4ec9b0;
+  color: #1e1e1e;
+}
+
+.task-item.active .task-check {
+  border-color: #dcdcaa;
+}
+
+/* ---- Run Button ---- */
+#run-btn {
+  margin: auto 12px 12px;
+  padding: 8px 16px;
+  background: #0e639c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#run-btn:hover {
+  background: #1177bb;
+}
+
+/* ---- Editor Area ---- */
+#editor {
+  flex: 1;
+  background: #1e1e1e;
+  display: flex;
+  overflow: auto;
+  position: relative;
+}
+
+#line-numbers {
+  padding: 16px 8px 16px 16px;
+  text-align: right;
+  color: #5a5a5a;
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: 'Consolas', 'Courier New', monospace;
+  user-select: none;
+  flex-shrink: 0;
+  min-width: 40px;
+}
+
+#editor-content {
+  padding: 16px 16px 16px 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: 'Consolas', 'Courier New', monospace;
+  color: #d4d4d4;
+  white-space: pre;
+  flex: 1;
+  overflow: auto;
+}
+
+/* Syntax highlight classes */
+.syn-keyword { color: #569cd6; }
+.syn-function { color: #dcdcaa; }
+.syn-string { color: #ce9178; }
+.syn-comment { color: #6a9955; }
+.syn-number { color: #b5cea8; }
+.syn-type { color: #4ec9b0; }
+.syn-variable { color: #9cdcfe; }
+.syn-operator { color: #d4d4d4; }
+.syn-bracket { color: #ffd700; }
+
+/* ---- Terminal ---- */
+#terminal {
+  height: 160px;
+  background: #181818;
+  border-top: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.terminal-header {
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #bbbbbb;
+  letter-spacing: 1px;
+  background: #252526;
+  border-bottom: 1px solid #333;
+  flex-shrink: 0;
+}
+
+#terminal-logs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 16px;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.log-line {
+  color: #4ec9b0;
+  margin-bottom: 2px;
+}
+
+.log-line.error {
+  color: #f44747;
+}
+
+.log-line.warning {
+  color: #dcdcaa;
+}
+
+.log-line.ai {
+  color: #c586c0;
+  font-style: italic;
+}
+
+.log-line.system {
+  color: #569cd6;
+}
+
+.log-line.success {
+  color: #4ec9b0;
+  font-weight: 600;
+}
+
+/* ============================================================
+   WIN OVERLAY
+   ============================================================ */
+#win-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.win-box {
+  text-align: center;
+  z-index: 2001;
+  position: relative;
+  animation: winFadeIn 0.8s ease forwards;
+}
+
+.win-box h1 {
+  font-size: 42px;
+  color: #4ec9b0;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.win-box p {
+  font-size: 18px;
+  color: #808080;
+  margin-bottom: 28px;
+}
+
+.play-again-btn {
+  padding: 12px 32px;
+  background: #0e639c;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.play-again-btn:hover {
+  background: #1177bb;
+}
+
+@keyframes winFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   DINO OVERLAY
+   ============================================================ */
+#dino-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#dino-text {
+  font-size: 22px;
+  color: #808080;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+#dino-runner {
+  font-size: 36px;
+  position: absolute;
+  bottom: 40%;
+  left: -60px;
+  animation: dinoRun 3.5s linear forwards;
+}
+
+@keyframes dinoRun {
+  0%   { left: -60px; }
+  100% { left: calc(100vw + 60px); }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+/* Screen shake */
 @keyframes shake {
-  10%, 90% { transform: translate3d(-1px, 0, 0); }
-  20%, 80% { transform: translate3d(2px, 0, 0); }
-  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-  40%, 60% { transform: translate3d(4px, 0, 0); }
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-3px, -2px); }
+  20% { transform: translate(3px, 2px); }
+  30% { transform: translate(-4px, 1px); }
+  40% { transform: translate(4px, -1px); }
+  50% { transform: translate(-2px, 3px); }
+  60% { transform: translate(2px, -3px); }
+  70% { transform: translate(-3px, 2px); }
+  80% { transform: translate(3px, -2px); }
+  90% { transform: translate(-1px, 1px); }
 }
-@keyframes glitch {
-  0% { filter: hue-rotate(0deg); opacity: 1; }
-  25% { filter: hue-rotate(90deg); opacity: 0.8; }
-  50% { filter: hue-rotate(180deg); opacity: 1; }
-  75% { filter: hue-rotate(270deg); opacity: 0.8; }
-  100% { filter: hue-rotate(360deg); opacity: 1; }
+
+.shake {
+  animation: shake 0.4s ease-in-out;
 }
-@keyframes confetti-fall {
-  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
-  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+
+/* Flicker */
+@keyframes flicker {
+  0%   { opacity: 1; }
+  10%  { opacity: 0.3; }
+  20%  { opacity: 1; }
+  30%  { opacity: 0.6; }
+  40%  { opacity: 1; }
+  50%  { opacity: 0.2; }
+  60%  { opacity: 1; }
+  70%  { opacity: 0.5; }
+  80%  { opacity: 1; }
+  90%  { opacity: 0.4; }
+  100% { opacity: 1; }
 }
-@keyframes dino-run {
-  0% { transform: translateX(-100px); }
-  100% { transform: translateX(150vw); }
+
+.flicker {
+  animation: flicker 0.6s ease-in-out;
+}
+
+/* Cursor sabotage classes */
+.cursor-hidden, .cursor-hidden * {
+  cursor: none !important;
+}
+
+.cursor-crosshair, .cursor-crosshair * {
+  cursor: crosshair !important;
+}
+
+.cursor-wait, .cursor-wait * {
+  cursor: wait !important;
+}
+
+/* Delayed clicks */
+.click-delay, .click-delay * {
+  pointer-events: none;
+}
+
+/* Fake success banner */
+#fake-success-banner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1b5e20;
+  color: #4caf50;
+  padding: 20px 40px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  z-index: 1800;
+  text-align: center;
+  border: 2px solid #4caf50;
+  animation: winFadeIn 0.3s ease;
+}
+
+/* Terminal scrollbar */
+#terminal-logs::-webkit-scrollbar {
+  width: 8px;
+}
+#terminal-logs::-webkit-scrollbar-track {
+  background: #181818;
+}
+#terminal-logs::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+/* Editor scrollbar */
+#editor::-webkit-scrollbar {
+  width: 10px;
+}
+#editor::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+#editor::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 4px;
+}
+
+/* Sidebar scrollbar */
+#sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+#sidebar::-webkit-scrollbar-track {
+  background: #252526;
+}
+#sidebar::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 3px;
 }

@@ -1,162 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Website Is Trying To Stop You</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VS Code: Sabotage Edition</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 text-white font-sans overflow-x-hidden" id="body-container">
+<body>
 
-  <!-- =============================== -->
-  <!-- 1. START SCREEN                 -->
-  <!-- =============================== -->
-  <div id="start-screen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="text-center space-y-8 max-w-2xl">
-      <div class="space-y-4">
-        <h1 class="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 animate-pulse">
-          The Website Is Trying to Stop You
-        </h1>
-        <p class="text-xl text-cyan-300">A simple task: Click the "Finish Project" button.</p>
-        <p class="text-lg text-purple-300">But the website has other plans...</p>
+  <!-- ======================== DIFFICULTY SELECT SCREEN ======================== -->
+  <div id="difficulty-screen">
+    <div class="difficulty-box">
+      <h1>VS Code: Sabotage Edition</h1>
+      <p class="subtitle">The system will fight you. Complete all tasks to win.</p>
+      <div class="rules">
+        <div class="rule">Complete 4 tasks to finish the project</div>
+        <div class="rule">The chaos level rises over time</div>
+        <div class="rule">The IDE will sabotage you at every step</div>
       </div>
-      <div class="bg-gray-800/50 border border-cyan-500/30 rounded-lg p-6 space-y-3 text-left">
-        <h2 class="text-2xl font-bold text-cyan-400 flex items-center gap-2">⚠️ Rules</h2>
-        <ul class="text-gray-300 space-y-2">
-          <li>• The button will try to escape from you</li>
-          <li>• Random events will sabotage your progress</li>
-          <li>• Chaos increases over time</li>
-          <li>• Don't take it personally (the website has trust issues)</li>
-        </ul>
-      </div>
-      <button id="start-btn" class="px-8 py-4 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-bold text-xl rounded-lg hover:from-cyan-600 hover:to-purple-600 transform hover:scale-105 transition-all duration-200 shadow-lg shadow-purple-500/50">
-        Start the Chaos
-      </button>
-    </div>
-  </div>
-
-  <!-- =============================== -->
-  <!-- 2. GAME SCREEN                  -->
-  <!-- =============================== -->
-  <div id="game-screen" class="hidden min-h-screen p-8">
-    <div class="max-w-6xl mx-auto space-y-6">
-      <!-- Header -->
-      <div class="flex items-center justify-between">
-        <h1 class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">
-          The Website Is Trying to Stop You
-        </h1>
-        <div class="flex gap-8 text-right">
-          <div>
-            <p class="text-sm text-gray-400">Level</p>
-            <p id="level-text" class="text-2xl font-bold text-pink-400">1<span class="text-sm text-gray-500">/5</span></p>
-          </div>
-          <div>
-            <p class="text-sm text-gray-400">Attempts</p>
-            <p id="attempts-text" class="text-2xl font-bold text-cyan-400">0</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Chaos Meter -->
-      <div class="bg-gray-800/50 border border-purple-500/30 rounded-lg p-4">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-cyan-300 font-semibold flex items-center gap-2">⚡ Chaos Level</span>
-          <span id="chaos-text" class="text-purple-300 font-bold">0%</span>
-        </div>
-        <div class="w-full bg-gray-700 rounded-full h-4 overflow-hidden">
-          <div id="chaos-fill" class="h-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 transition-all duration-500" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Main Message Box -->
-      <div class="bg-gray-800/50 border border-cyan-500/30 rounded-lg p-6 min-h-[80px] flex items-center justify-center">
-        <p id="main-message" class="text-lg text-cyan-300 text-center font-medium">Click the "Finish Project" button. Easy, right?</p>
-      </div>
-
-      <!-- Game Area -->
-      <div id="game-area" class="relative bg-gray-800/30 border border-purple-500/30 rounded-lg overflow-hidden h-[500px]">
-        
-        <!-- The Main Button -->
-        <button id="main-btn" class="absolute px-6 py-3 bg-gradient-to-r from-green-500 to-cyan-500 text-white font-bold text-lg rounded-lg hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300" style="left: 45%; top: 45%;">
-          Finish Project
-        </button>
-
-        <!-- Fake Buttons Container -->
-        <div id="fake-buttons-container"></div>
-        
-        <!-- Fake Update Screen -->
-        <div id="updating-screen" class="hidden absolute inset-0 flex items-center justify-center bg-gray-900/90 z-40">
-           <p class="text-xl text-purple-300 animate-pulse">Installing updates...</p>
-        </div>
-
-        <!-- Dino Container -->
-        <div id="dino-container" class="hidden absolute bottom-20 left-0 z-50 pointer-events-none">
-          <div class="animate-dino-run text-4xl">🦖</div>
-        </div>
-
-      </div>
-
-      <!-- Consoles / Status -->
-      <div class="grid grid-cols-2 gap-6">
-        <!-- Developer Console -->
-        <div class="bg-gray-800/50 border border-cyan-500/30 rounded-lg p-4">
-          <h3 class="text-cyan-400 font-bold mb-2 flex items-center gap-2">System Console</h3>
-          <div id="console-output" class="bg-gray-900 rounded font-mono text-xs text-green-400 h-40 overflow-y-auto p-3 flex flex-col justify-end">
-            <!-- Messages go here -->
-          </div>
-        </div>
-
-        <!-- Game Status -->
-        <div class="bg-gray-800/50 border border-cyan-500/30 rounded-lg p-4">
-          <h3 class="text-cyan-400 font-bold mb-2">Game Status</h3>
-          <div class="space-y-2 text-sm text-gray-300">
-             <p>Level: <span id="status-level" class="text-pink-400">1</span></p>
-             <p>Chaos: <span id="status-chaos" class="text-purple-400">0%</span></p>
-             <p>Button Visible: <span id="status-visible" class="text-green-400">Yes</span></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mysterious Hidden Skip Button -->
-      <button id="skip-btn" class="absolute bottom-4 right-4 px-3 py-1 bg-gray-800 border border-gray-700 text-gray-500 rounded text-xs opacity-40 hover:bg-gray-700 hover:text-cyan-400 hover:border-cyan-500 hover:opacity-100 transition-all z-50">Skip</button>
-
-    </div>
-  </div>
-
-  <!-- Fake Loading Popup -->
-  <div id="loading-popup" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-    <div class="bg-gray-800 border border-purple-500/50 rounded-lg p-8 w-2/3 max-w-sm">
-      <p class="text-cyan-300 font-bold mb-4">Saving project...</p>
-      <div class="w-full bg-gray-700 rounded-full h-4 overflow-hidden">
-        <div id="loading-fill" class="h-full bg-gradient-to-r from-yellow-500 to-orange-500 transition-all duration-300" style="width: 0%"></div>
+      <div class="difficulty-buttons">
+        <button id="btn-medium" onclick="startGame('medium')">Medium</button>
+        <button id="btn-hard" onclick="startGame('hard')">Hard</button>
       </div>
     </div>
   </div>
 
-  <!-- Level Complete Popup -->
-  <div id="level-popup" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50 backdrop-blur-sm">
-    <div class="bg-gray-800 border-2 border-pink-500/50 rounded-xl p-10 text-center space-y-6 max-w-md transform transition-all scale-110">
-      <h2 class="text-4xl font-bold text-pink-400 animate-pulse">Level Complete!</h2>
-      <p id="level-popup-text" class="text-lg text-cyan-300">Prepare for increased hostility...</p>
-      <div class="animate-spin text-4xl mt-4">⚙️</div>
+  <!-- ======================== MAIN VS CODE UI ======================== -->
+  <div id="vscode-ui" class="hidden">
+
+    <!-- CHAOS BAR (top-most) -->
+    <div id="chaos-bar">
+      <span class="chaos-label">CHAOS LEVEL: <span id="chaos-percent">0</span>%</span>
+      <div id="chaos-track">
+        <div id="chaos-fill"></div>
+      </div>
+    </div>
+
+    <!-- TOP BAR (Tabs) -->
+    <div id="top-bar">
+      <div class="tab active" data-file="index.html" onclick="switchTab(this)">index.html</div>
+      <div class="tab" data-file="style.css" onclick="switchTab(this)">style.css</div>
+      <div class="tab" data-file="script.js" onclick="switchTab(this)">script.js</div>
+    </div>
+
+    <!-- MAIN AREA: sidebar + editor -->
+    <div id="main-area">
+
+      <!-- LEFT SIDEBAR (Explorer) -->
+      <div id="sidebar">
+        <div class="sidebar-header">EXPLORER</div>
+        <div id="file-list">
+          <div class="file-item selected" data-file="index.html" onclick="clickFile(this)">
+            <span class="file-icon">&#128196;</span> index.html
+          </div>
+          <div class="file-item" data-file="style.css" onclick="clickFile(this)">
+            <span class="file-icon">&#127912;</span> style.css
+          </div>
+          <div class="file-item" data-file="script.js" onclick="clickFile(this)">
+            <span class="file-icon">&#9881;</span> script.js
+          </div>
+          <div class="file-item" data-file="README.md" onclick="clickFile(this)">
+            <span class="file-icon">&#128214;</span> README.md
+          </div>
+        </div>
+
+        <!-- TASK PANEL -->
+        <div class="sidebar-header task-header">TASKS</div>
+        <div id="task-list"></div>
+
+        <!-- RUN BUTTON -->
+        <button id="run-btn" onclick="handleRun()">&#9654; Run Project</button>
+      </div>
+
+      <!-- EDITOR AREA -->
+      <div id="editor">
+        <div id="line-numbers"></div>
+        <pre id="editor-content"></pre>
+      </div>
+    </div>
+
+    <!-- BOTTOM TERMINAL -->
+    <div id="terminal">
+      <div class="terminal-header">TERMINAL</div>
+      <div id="terminal-logs"></div>
     </div>
   </div>
 
-  <!-- =============================== -->
-  <!-- 3. VICTORY SCREEN               -->
-  <!-- =============================== -->
-  <div id="victory-screen" class="hidden min-h-screen bg-gradient-to-br from-gray-900 via-green-900 to-gray-900 flex flex-col items-center justify-center p-4 relative overflow-hidden">
-    <div id="confetti-container" class="hidden absolute inset-0 pointer-events-none"></div>
-    <div class="text-center space-y-8 max-w-2xl z-10">
-      <h1 class="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-cyan-400 to-green-400 animate-pulse">🎉 VICTORY! 🎉</h1>
-      <div class="bg-gray-800/50 border border-green-500/30 rounded-lg p-8 space-y-4">
-        <p class="text-3xl text-green-300 font-bold">You finished the project!</p>
-        <p class="text-xl text-cyan-300">The website has been defeated.</p>
-        <p class="text-md text-purple-300 italic">"I can't believe you've done this." - The Website</p>
-      </div>
-      <button onclick="location.reload()" class="px-8 py-4 bg-gradient-to-r from-green-500 to-cyan-500 text-white font-bold text-xl rounded-lg hover:from-green-600 hover:to-cyan-600">Play Again</button>
+  <!-- ======================== WIN OVERLAY ======================== -->
+  <div id="win-overlay" class="hidden">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="win-box">
+      <h1>PROJECT COMPLETED</h1>
+      <p>System failure overridden.</p>
+      <button class="play-again-btn" onclick="location.reload()">Play Again</button>
     </div>
+  </div>
+
+  <!-- ======================== DINO EVENT OVERLAY ======================== -->
+  <div id="dino-overlay" class="hidden">
+    <div id="dino-text">Connection lost</div>
+    <div id="dino-runner">&#127422;</div>
   </div>
 
   <script src="script.js"></script>
