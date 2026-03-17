@@ -117,9 +117,8 @@ function checkEventLoop() {
   let nextEventTime = Math.max(baseTimeout - (chaosLevel * 30), 1000);
   
   eventInterval = setTimeout(() => {
-    if (chaosLevel >= 20) {
-      triggerRandomEvent();
-    }
+    // Trigger events regardless of chaos, but frequency is still controlled by level/chaos
+    triggerRandomEvent();
     checkEventLoop(); // queue next
   }, nextEventTime);
 }
