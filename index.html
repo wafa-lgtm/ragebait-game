@@ -8,14 +8,43 @@
 </head>
 <body>
 
-  <!-- ======================== DIFFICULTY SELECT SCREEN ======================== -->
-  <div id="difficulty-screen">
+  <!-- ======================== WARNING SCREEN ======================== -->
+  <div id="warning-screen" class="intro-screen active">
+    <div class="intro-card warning-card">
+      <div class="warning-icon">⚠️</div>
+      <h1>WARNING</h1>
+      <p class="warning-text">This game is unstable. It will trick you and test your patience.</p>
+      <div class="intro-buttons">
+        <button id="btn-built-different" onclick="showHowToPlay()">I'm built different</button>
+        <button id="btn-exit" onclick="handleExit()">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== HOW TO PLAY ======================== -->
+  <div id="howtoplay-screen" class="intro-screen hidden">
+    <div class="intro-card howtoplay-card">
+      <h1>How To Play</h1>
+      <div class="howtoplay-rules">
+        <div class="howtoplay-rule"><span class="rule-icon">✅</span><div><strong>3 Levels per difficulty</strong> — complete all tasks each level to progress</div></div>
+        <div class="howtoplay-rule"><span class="rule-icon">🐛</span><div><strong>Expect fake errors</strong> — the IDE lies. A lot.</div></div>
+        <div class="howtoplay-rule"><span class="rule-icon">📈</span><div><strong>Chaos increases over time</strong> — gets worse each level</div></div>
+        <div class="howtoplay-rule"><span class="rule-icon">⏱️</span><div><strong>Win before chaos hits 100%</strong> — or the system wins</div></div>
+      </div>
+      <div class="intro-buttons">
+        <button id="btn-continue-htp" onclick="showDifficulty()">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== DIFFICULTY SELECT ======================== -->
+  <div id="difficulty-screen" class="intro-screen hidden">
     <div class="difficulty-box">
       <h1>VS Code: Sabotage Edition</h1>
-      <p class="subtitle">The system will fight you. Complete all tasks to win.</p>
+      <p class="subtitle">The system will fight you. Survive 3 levels to win.</p>
       <div class="rules">
-        <div class="rule">Complete 4 tasks to finish the project</div>
-        <div class="rule">The chaos level rises over time</div>
+        <div class="rule">3 levels — tasks grow harder each level</div>
+        <div class="rule">Chaos increases faster in later levels</div>
         <div class="rule">The IDE will sabotage you at every step</div>
       </div>
       <div class="difficulty-buttons">
@@ -28,12 +57,11 @@
   <!-- ======================== MAIN VS CODE UI ======================== -->
   <div id="vscode-ui" class="hidden">
 
-    <!-- CHAOS BAR (top-most) -->
+    <!-- CHAOS BAR -->
     <div id="chaos-bar">
-      <span class="chaos-label">CHAOS LEVEL: <span id="chaos-percent">0</span>%</span>
-      <div id="chaos-track">
-        <div id="chaos-fill"></div>
-      </div>
+      <span class="chaos-label">CHAOS: <span id="chaos-percent">0</span>%</span>
+      <div id="chaos-track"><div id="chaos-fill"></div></div>
+      <span id="level-indicator" class="level-badge">Level: Medium 1 / 3</span>
     </div>
 
     <!-- TOP BAR (Tabs) -->
@@ -43,10 +71,10 @@
       <div class="tab" data-file="script.js" onclick="switchTab(this)">script.js</div>
     </div>
 
-    <!-- MAIN AREA: sidebar + editor -->
+    <!-- MAIN AREA -->
     <div id="main-area">
 
-      <!-- LEFT SIDEBAR (Explorer) -->
+      <!-- SIDEBAR -->
       <div id="sidebar">
         <div class="sidebar-header">EXPLORER</div>
         <div id="file-list">
@@ -64,42 +92,93 @@
           </div>
         </div>
 
-        <!-- TASK PANEL -->
         <div class="sidebar-header task-header">TASKS</div>
         <div id="task-list"></div>
 
-        <!-- RUN BUTTON -->
         <button id="run-btn" onclick="handleRun()">&#9654; Run Project</button>
+        <button id="finish-btn" class="hidden" onclick="handleFinish()">&#10003; Finish</button>
       </div>
 
-      <!-- EDITOR AREA -->
+      <!-- EDITOR -->
       <div id="editor">
         <div id="line-numbers"></div>
         <pre id="editor-content"></pre>
       </div>
     </div>
 
-    <!-- BOTTOM TERMINAL -->
+    <!-- TERMINAL -->
     <div id="terminal">
       <div class="terminal-header">TERMINAL</div>
       <div id="terminal-logs"></div>
     </div>
   </div>
 
+  <!-- ======================== LEVEL COMPLETE OVERLAY ======================== -->
+  <div id="level-complete-overlay" class="hidden">
+    <div class="level-complete-box">
+      <div class="level-complete-icon">✅</div>
+      <h1 id="level-complete-msg">LEVEL 1 COMPLETE</h1>
+      <p id="level-complete-sub">Get ready for Level 2</p>
+      <div class="level-complete-bar"><div id="level-complete-fill"></div></div>
+    </div>
+  </div>
+
   <!-- ======================== WIN OVERLAY ======================== -->
+  <!-- Video plays 7 seconds then stops (no loop) -->
   <div id="win-overlay" class="hidden">
     <canvas id="confetti-canvas"></canvas>
     <div class="win-box">
-      <h1>PROJECT COMPLETED</h1>
-      <p>System failure overridden.</p>
+      <h1>YOU WON</h1>
+      <p>System defeated. All 3 levels cleared.</p>
+      <p class="win-score" id="win-score-text"></p>
+      <div class="win-video-cadre">
+        <video id="win-video" src="assets/happyhappyhappy.mp4" autoplay playsinline
+               onerror="this.parentElement.style.display='none'"></video>
+        <div class="win-video-fallback" id="win-video-fallback" style="display:none;">🎉 YOU WON! 🎉</div>
+      </div>
       <button class="play-again-btn" onclick="location.reload()">Play Again</button>
     </div>
   </div>
 
-  <!-- ======================== DINO EVENT OVERLAY ======================== -->
+  <!-- ======================== LOSE OVERLAY ======================== -->
+  <!-- gif.mp4 fullscreen, 7 seconds then pauses on last frame -->
+  <div id="lose-overlay" class="hidden">
+    <video id="lose-video" src="assets/gif.mp4" autoplay playsinline
+           onerror="this.style.display='none'; document.getElementById('lose-fallback').style.display='flex'"></video>
+    <div id="lose-fallback" class="lose-fallback-box" style="display:none;">
+      <div class="lose-fallback-anim">💀</div>
+    </div>
+    <div class="lose-text-overlay">
+      <h1 class="lose-title">SYSTEM WINS</h1>
+      <p class="lose-subtitle">thanks for playing</p>
+      <button class="play-again-btn" onclick="location.reload()">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ======================== DINO OVERLAY ======================== -->
   <div id="dino-overlay" class="hidden">
     <div id="dino-text">Connection lost</div>
     <div id="dino-runner">&#127422;</div>
+  </div>
+
+  <!-- ======================== FAKE RESTART POPUP ======================== -->
+  <div id="fake-restart-overlay" class="hidden">
+    <div class="fake-restart-box">
+      <div class="fake-restart-title">⚙️ System Update Required</div>
+      <div class="fake-restart-msg">Your IDE needs to restart to apply critical updates.<br>All unsaved changes will be lost.</div>
+      <div class="fake-restart-btns">
+        <button id="fake-restart-now" onclick="dismissFakeRestart(true)">Restart Now</button>
+        <button id="fake-restart-later" onclick="dismissFakeRestart(false)">Restart Later</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== INFINITE LOADING OVERLAY ======================== -->
+  <div id="loading-overlay" class="hidden">
+    <div class="loading-box">
+      <div class="loading-spinner"></div>
+      <div class="loading-msg" id="loading-msg">Loading dependencies...</div>
+    </div>
   </div>
 
   <script src="script.js"></script>
